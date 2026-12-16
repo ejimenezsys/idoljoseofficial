@@ -885,7 +885,7 @@ window.openProductDetailModal = function (productId) {
   body.innerHTML = `
     <div class="modal-split-grid">
       <div>
-        <div id="prodMainMediaStage" style="aspect-ratio:3/4; background:#000; border:1px solid var(--border-subtle); overflow:hidden; margin-bottom:0.85rem;">
+        <div id="prodMainMediaStage" style="aspect-ratio:3/4; background:#f2f0ec; border:1px solid var(--border-subtle); overflow:hidden; margin-bottom:0.85rem;">
           <img src="${prod.images[0]}" alt="${prod.name}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
         </div>
         <div style="display:flex; gap:0.65rem; overflow-x:auto;">
@@ -1327,13 +1327,11 @@ window.handleSaveIntegrations = function (event) {
    -------------------------------------------------------------------------- */
 window.toggleAtelierTheme = function () {
   const htmlEl = document.documentElement;
-  const current = htmlEl.getAttribute("data-theme") || "noir";
-  const next = current === "ivory" ? "noir" : "ivory";
-  htmlEl.setAttribute("data-theme", next);
+  htmlEl.setAttribute("data-theme", "ivory");
 
   const logoImg = document.getElementById("headerBrandLogo");
   if (logoImg) {
-    logoImg.src = next === "ivory" ? "assets/logo-light.png" : "assets/logo-dark.png";
+    logoImg.src = "assets/logo-light.png";
   }
 };
 
