@@ -472,6 +472,22 @@ a {
   line-height: 1.2;
 }
 
+.founder-frame--single {
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  aspect-ratio: 3 / 4;
+}
+
+.founder-frame--single img {
+  object-position: center top;
+}
+
+.founders-caption-bar--single {
+  max-width: 500px;
+  margin-inline: auto;
+}
+
 .hero-floating-caption {
   position: absolute;
   bottom: 1.5rem;
@@ -1686,6 +1702,15 @@ dialog.luxury-dialog::backdrop {
   font-size: 1.18rem;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.founder-frame--single {
+  aspect-ratio: 3 / 4;
+  max-width: 100%;
+}
+
+.founders-caption-bar--single {
+  max-width: 100%;
 }
 
 .hero-floating-caption {
