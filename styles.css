@@ -49,6 +49,7 @@ html {
   font-size: 100%;
   background-color: var(--bg-primary);
   color: var(--text-primary);
+  overflow-x: clip;
 }
 
 body {
@@ -57,6 +58,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.45s ease, color 0.45s ease;
 }
@@ -256,12 +258,12 @@ a {
    ========================================================================== */
 .hero-editorial {
   position: relative;
-  min-height: calc(100dvh - 115px);
+  min-height: calc(100dvh - 82px);
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.04fr 0.96fr;
   align-items: center;
   gap: 3.5rem;
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 4.5rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -298,11 +300,19 @@ a {
 }
 
 .hero-lead {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--text-secondary);
   max-width: 58ch;
-  margin-bottom: 2.2rem;
-  line-height: 1.75;
+  margin-bottom: 1rem;
+  line-height: 1.72;
+}
+
+.hero-lead-secondary {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 58ch;
+  margin-bottom: 2rem;
+  line-height: 1.72;
 }
 
 .hero-cta-group {
@@ -398,6 +408,64 @@ a {
 
 .hero-portrait-frame:hover img {
   transform: scale(1.05);
+}
+
+.founders-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.founder-frame {
+  position: relative;
+  aspect-ratio: 3 / 4.25;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.founder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 1.1s var(--transition-luxury);
+}
+
+.founder-frame:hover img {
+  transform: scale(1.04);
+}
+
+.founder-frame--offset {
+  margin-top: 2.25rem;
+}
+
+.founders-caption-bar {
+  margin-top: 1.15rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.founders-caption-bar span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.founders-caption-bar strong {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .hero-floating-caption {
@@ -1292,21 +1360,13 @@ dialog.luxury-dialog::backdrop {
     letter-spacing: 0.12em;
   }
 
-  . site-header nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 0.5rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
   .site-header nav {
     order: 3;
     width: 100%;
     overflow-x: auto;
     border-top: 1px solid var(--border-subtle);
     padding-top: 0.5rem;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
@@ -1319,6 +1379,7 @@ dialog.luxury-dialog::backdrop {
     gap: 1.15rem;
     white-space: nowrap;
     padding-bottom: 0.2rem;
+    padding-right: 1rem;
   }
 
   .nav-links a {
@@ -1345,8 +1406,17 @@ dialog.luxury-dialog::backdrop {
   .hero-editorial {
     grid-template-columns: 1fr !important;
     min-height: auto;
-    padding: 2rem 0 3rem;
+    padding: 1.75rem 0 2.75rem;
     gap: 2.25rem;
+  }
+
+  .founders-diptych {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .founder-frame--offset {
+    margin-top: 0;
   }
 
   .bio-editorial-grid,
@@ -1397,7 +1467,7 @@ dialog.luxury-dialog::backdrop {
 
 @media (max-width: 640px) {
   body {
-    padding-bottom: 4.5rem;
+    padding-bottom: 5.5rem;
   }
 
   .container {
@@ -1423,7 +1493,53 @@ dialog.luxury-dialog::backdrop {
   .hero-lead {
     font-size: 0.94rem;
     line-height: 1.65;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-lead-secondary {
+    font-size: 0.9rem;
+    line-height: 1.65;
     margin-bottom: 1.5rem;
+  }
+
+  .founders-diptych {
+    gap: 0.6rem;
+  }
+
+  .founder-frame {
+    aspect-ratio: 3 / 4.15;
+  }
+
+  .founders-caption-bar {
+    padding: 0.85rem 0.95rem;
+    gap: 0.75rem;
+  }
+
+  .founders-caption-bar strong {
+    font-size: 1rem;
+  }
+
+  .filter-bar,
+  .year-selector-track {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar::-webkit-scrollbar,
+  .year-selector-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+  }
+
+  .timeline-top-controls .btn-luxury-outline {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-cta-group {
@@ -1459,7 +1575,65 @@ dialog.luxury-dialog::backdrop {
     margin-bottom: 0;
   }
 
-  .hero-floating-caption {
+  .founders-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.founder-frame {
+  position: relative;
+  aspect-ratio: 3 / 4.25;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.founder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transition: transform 1.1s var(--transition-luxury);
+}
+
+.founder-frame:hover img {
+  transform: scale(1.04);
+}
+
+.founder-frame--offset {
+  margin-top: 2.25rem;
+}
+
+.founders-caption-bar {
+  margin-top: 1.15rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.founders-caption-bar span {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.founders-caption-bar strong {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.hero-floating-caption {
     bottom: 0.75rem;
     left: 0.75rem;
     right: 0.75rem;
@@ -1562,5 +1736,37 @@ dialog.luxury-dialog::backdrop {
     flex-direction: column;
     text-align: center;
     gap: 0.65rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .nav-wrapper {
+    gap: 0.45rem;
+    padding: 0.5rem 0;
+  }
+
+  .brand-logo {
+    gap: 0.5rem;
+  }
+
+  .brand-logo img {
+    height: 30px;
+  }
+
+  .brand-logo-text {
+    font-size: 0.88rem;
+    letter-spacing: 0.09em;
+  }
+
+  .icon-pill-btn {
+    padding: 0.38rem 0.55rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
+  }
+
+  .cart-trigger-btn {
+    padding: 0.4rem 0.68rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
   }
 }
