@@ -137,7 +137,8 @@ a {
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .brand-logo img {
@@ -150,26 +151,28 @@ a {
 .brand-logo-text {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: 0.16em;
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.2rem;
+  gap: clamp(0.85rem, 1.2vw, 1.65rem);
   list-style: none;
 }
 
 .nav-links a {
-  font-size: 0.78rem;
+  font-size: 0.71rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-secondary);
   padding: 0.4rem 0;
   position: relative;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -195,20 +198,22 @@ a {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 .icon-pill-btn {
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.02);
   padding: 0.5rem 0.9rem;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  white-space: nowrap;
   transition: all 0.25s ease;
 }
 
@@ -220,14 +225,15 @@ a {
 .cart-trigger-btn {
   background: var(--text-primary);
   color: var(--bg-primary);
-  padding: 0.58rem 1.15rem;
-  font-size: 0.75rem;
+  padding: 0.56rem 1.05rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  white-space: nowrap;
   transition: all 0.3s ease;
 }
 
@@ -258,12 +264,12 @@ a {
    ========================================================================== */
 .hero-editorial {
   position: relative;
-  min-height: calc(100dvh - 82px);
+  min-height: auto;
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
   align-items: center;
   gap: 3.5rem;
-  padding: 3.5rem 0 4.5rem;
+  padding: 2.75rem 0 5.5rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -819,6 +825,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
   transition: transform 0.75s var(--transition-luxury);
 }
 
@@ -1287,19 +1294,19 @@ dialog.luxury-dialog::backdrop {
 /* LUXURY FLOATING WHATSAPP CONCIERGE PILL */
 .whatsapp-concierge-float {
   position: fixed;
-  bottom: 1.65rem;
-  right: 1.65rem;
+  bottom: 1.15rem;
+  right: 1.25rem;
   z-index: 180;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.6rem;
   background: rgba(7, 7, 9, 0.92);
   color: #f6f4f0;
   border: 1px solid var(--accent-gold);
-  padding: 0.82rem 1.35rem;
-  font-size: 0.74rem;
+  padding: 0.68rem 1.05rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1726,10 +1733,10 @@ dialog.luxury-dialog::backdrop {
   .whatsapp-concierge-float {
     bottom: 0.85rem;
     right: 0.85rem;
-    left: 0.85rem;
-    justify-content: center;
-    padding: 0.78rem 1rem;
-    font-size: 0.7rem;
+    left: auto;
+    padding: 0.62rem 0.95rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
   }
 
   .footer-bottom {
@@ -1741,32 +1748,36 @@ dialog.luxury-dialog::backdrop {
 
 @media (max-width: 430px) {
   .nav-wrapper {
-    gap: 0.45rem;
+    gap: 0.35rem;
     padding: 0.5rem 0;
   }
 
   .brand-logo {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .brand-logo img {
-    height: 30px;
+    height: 28px;
   }
 
   .brand-logo-text {
-    font-size: 0.88rem;
-    letter-spacing: 0.09em;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-actions {
+    gap: 0.35rem;
   }
 
   .icon-pill-btn {
-    padding: 0.38rem 0.55rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.07em;
+    padding: 0.36rem 0.5rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
   }
 
   .cart-trigger-btn {
-    padding: 0.4rem 0.68rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
+    padding: 0.38rem 0.6rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
   }
 }
