@@ -282,13 +282,13 @@ const DEFAULT_PRODUCTS = [
     id: "prod-traje-marfil",
     silhouette: "Sastrería de Autor · 2 Piezas",
     name: "Traje Sastrería Marfil Arquitectónico",
-    price: 1280,
+    price: 500,
     weightLb: 2.8,
     universalSize: false,
     defaultSize: "S / M",
     sizes: ["XS", "S / M", "L / XL", "A Medida Atelier"],
     fabric: "Crepé sastrero estructurado en tono marfil con forro artesanal",
-    description: "Conjunto de dos piezas compuesto por blazer de solapa limpia y pantalón de corte recto con pinza arquitectónica. Precisión sartorial pensada para galas, alfombra roja y editoriales.",
+    description: "Conjunto de dos piezas compuesto por blazer de solapa limpia (US$350) y pantalón de corte recto con pinza arquitectónica (US$150). Conjunto completo US$500.",
     images: [
       "assets/boutique/traje-marfil-modelo.webp?v=20261215q",
       "assets/boutique/traje-marfil-prenda.webp?v=20261215q"
@@ -298,13 +298,13 @@ const DEFAULT_PRODUCTS = [
     id: "prod-cruces-borgona",
     silhouette: "Haute Couture · NYFW Statement",
     name: "Conjunto Blazer Cruces Obsidiana & Pantalón Borgoña",
-    price: 1650,
+    price: 500,
     weightLb: 3.1,
     universalSize: false,
     defaultSize: "S / M",
     sizes: ["XS", "S / M", "L / XL", "A Medida Atelier"],
     fabric: "Paño negro de alto gramaje con apliques tridimensionales de cruces en relieve y pantalón sastrero borgoña",
-    description: "Pieza insignia de pasarela que combina un blazer negro intervenido artesanalmente con cruces escultóricas aplicadas a mano y pantalón de tiro limpio en tono borgoña profundo.",
+    description: "Pieza insignia de pasarela: blazer negro intervenido artesanalmente con cruces escultóricas aplicadas a mano (US$350) y pantalón de tiro limpio borgoña (US$150). Conjunto completo US$500.",
     images: [
       "assets/boutique/conjunto-cruces-modelo.webp?v=20261215q",
       "assets/boutique/conjunto-cruces-prenda.webp?v=20261215q"
@@ -314,13 +314,13 @@ const DEFAULT_PRODUCTS = [
     id: "prod-blazer-plata",
     silhouette: "Draping Haute Couture · Runway",
     name: "Blazer Escultural Plata Metálica con Draping & Flecos",
-    price: 1480,
+    price: 350,
     weightLb: 2.4,
     universalSize: true,
     defaultSize: "Talla Única (XS–XL)",
     sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
     fabric: "Textil metálico plateado efecto líquido con cascada de draping artesanal y flecos en movimiento",
-    description: "Blazer de alto impacto en acabado plata espejo coronado por una banda tridimensional drapeada sobre el hombro y flecos largos que cobran vida sobre la pasarela.",
+    description: "Chaqueta / blazer de alto impacto en acabado plata espejo coronada por una banda tridimensional drapeada sobre el hombro y flecos largos que cobran vida sobre la pasarela.",
     images: [
       "assets/boutique/blazer-plata-modelo.webp?v=20261215q",
       "assets/boutique/blazer-plata-prenda.webp?v=20261215q"
@@ -330,7 +330,7 @@ const DEFAULT_PRODUCTS = [
     id: "prod-vestido-halter",
     silhouette: "Evening & Red Carpet Couture",
     name: "Vestido Gala Blanco Halter con Apliques Florales",
-    price: 1390,
+    price: 375,
     weightLb: 2.1,
     universalSize: true,
     defaultSize: "Talla Única (XS–XL)",
@@ -353,9 +353,14 @@ const state = {
   gallery: JSON.parse(localStorage.getItem("idoljose_gallery_v4")) || DEFAULT_GALLERY_ITEMS,
   events: JSON.parse(localStorage.getItem("idoljose_events")) || DEFAULT_EVENTS,
   products: DEFAULT_PRODUCTS,
-  cart: (JSON.parse(localStorage.getItem("idoljose_cart")) || []).filter((item) =>
-    DEFAULT_PRODUCTS.some((p) => p.id === item.productId)
-  ),
+  cart: (JSON.parse(localStorage.getItem("idoljose_cart")) || [])
+    .filter((item) => DEFAULT_PRODUCTS.some((p) => p.id === item.productId))
+    .map((item) => {
+      const prod = DEFAULT_PRODUCTS.find((p) => p.id === item.productId);
+      return prod
+        ? { ...item, name: prod.name, price: prod.price, weightLb: prod.weightLb, image: prod.images[0] }
+        : item;
+    }),
   selectedSizes: {},
   activePhotoIndex: {},
   shipping: {
