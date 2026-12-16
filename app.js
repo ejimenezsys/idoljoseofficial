@@ -275,60 +275,72 @@ const DEFAULT_EVENTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 3 — TIENDA VIRTUAL DE AUTOR)
+   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 2 — TIENDA VIRTUAL DE AUTOR)
    -------------------------------------------------------------------------- */
 const DEFAULT_PRODUCTS = [
   {
-    id: "prod-champagne",
-    silhouette: "Draping Haute Couture",
-    name: "Vestido Escultural Champagne Gala",
-    price: 1480,
-    weightLb: 2.2,
-    universalSize: true,
-    defaultSize: "Talla Única (XS–XL)",
-    sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
-    fabric: "Seda líquida champán con drapeado anatómico hecho a mano",
-    description: "Silueta de noche esculpida en seda champán con caída fluida y pliegues asimétricos concebidos para estilizar múltiples anatomías.",
-    images: ["assets/boutique/couture-champagne-gown.webp?v=20261215g"]
-  },
-  {
-    id: "prod-velvet",
-    silhouette: "Sastrería de Autor",
-    name: "Blazer Arquitectónico NYFW Terciopelo",
-    price: 1250,
-    weightLb: 2.6,
+    id: "prod-traje-marfil",
+    silhouette: "Sastrería de Autor · 2 Piezas",
+    name: "Traje Sastrería Marfil Arquitectónico",
+    price: 1280,
+    weightLb: 2.8,
     universalSize: false,
     defaultSize: "S / M",
     sizes: ["XS", "S / M", "L / XL", "A Medida Atelier"],
-    fabric: "Terciopelo negro de alto gramaje con solapa escultural y hombrera anatómica",
-    description: "Pieza insignia de pasarela neoyorquina con corte quirúrgico en hombros, entalle limpio y forro artesanal en satén de seda.",
-    images: ["assets/boutique/couture-velvet-blazer.webp?v=20261215g"]
+    fabric: "Crepé sastrero estructurado en tono marfil con forro artesanal",
+    description: "Conjunto de dos piezas compuesto por blazer de solapa limpia y pantalón de corte recto con pinza arquitectónica. Precisión sartorial pensada para galas, alfombra roja y editoriales.",
+    images: [
+      "assets/boutique/traje-marfil-modelo.webp?v=20261215q",
+      "assets/boutique/traje-marfil-prenda.webp?v=20261215q"
+    ]
   },
   {
-    id: "prod-resort",
-    silhouette: "Resort Couture · Miami",
-    name: "Conjunto Resort Marfil Arquitectónico",
-    price: 940,
-    weightLb: 1.8,
+    id: "prod-cruces-borgona",
+    silhouette: "Haute Couture · NYFW Statement",
+    name: "Conjunto Blazer Cruces Obsidiana & Pantalón Borgoña",
+    price: 1650,
+    weightLb: 3.1,
+    universalSize: false,
+    defaultSize: "S / M",
+    sizes: ["XS", "S / M", "L / XL", "A Medida Atelier"],
+    fabric: "Paño negro de alto gramaje con apliques tridimensionales de cruces en relieve y pantalón sastrero borgoña",
+    description: "Pieza insignia de pasarela que combina un blazer negro intervenido artesanalmente con cruces escultóricas aplicadas a mano y pantalón de tiro limpio en tono borgoña profundo.",
+    images: [
+      "assets/boutique/conjunto-cruces-modelo.webp?v=20261215q",
+      "assets/boutique/conjunto-cruces-prenda.webp?v=20261215q"
+    ]
+  },
+  {
+    id: "prod-blazer-plata",
+    silhouette: "Draping Haute Couture · Runway",
+    name: "Blazer Escultural Plata Metálica con Draping & Flecos",
+    price: 1480,
+    weightLb: 2.4,
     universalSize: true,
     defaultSize: "Talla Única (XS–XL)",
     sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
-    fabric: "Lino italiano estructurado en tono marfil con caída fluida",
-    description: "Conjunto contemporáneo de líneas limpias creado para galas diurnas, cócteles en Miami Design District y destinos resort de lujo.",
-    images: ["assets/boutique/couture-ivory-resort.webp?v=20261215g"]
+    fabric: "Textil metálico plateado efecto líquido con cascada de draping artesanal y flecos en movimiento",
+    description: "Blazer de alto impacto en acabado plata espejo coronado por una banda tridimensional drapeada sobre el hombro y flecos largos que cobran vida sobre la pasarela.",
+    images: [
+      "assets/boutique/blazer-plata-modelo.webp?v=20261215q",
+      "assets/boutique/blazer-plata-prenda.webp?v=20261215q"
+    ]
   },
   {
-    id: "prod-emerald",
-    silhouette: "Evening & Red Carpet",
-    name: "Vestido Cóctel Esmeralda Imperial",
+    id: "prod-vestido-halter",
+    silhouette: "Evening & Red Carpet Couture",
+    name: "Vestido Gala Blanco Halter con Apliques Florales",
     price: 1390,
     weightLb: 2.1,
     universalSize: true,
     defaultSize: "Talla Única (XS–XL)",
     sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
-    fabric: "Satén duquesa esmeralda con volumen drapeado de alto impacto",
-    description: "Creación de alfombra roja en verde esmeralda profundo con tensión arquitectónica y movimiento envolvente.",
-    images: ["assets/boutique/couture-emerald-cocktail.webp?v=20261215g"]
+    fabric: "Crepé fluido blanco marfil con escote halter plisado y cinturilla bordada con flores 3D",
+    description: "Vestido largo de noche con escote halter en V de caída anatómica, cintura ceñida con apliques florales artesanales y silueta columna estilizada para galas y alfombra roja.",
+    images: [
+      "assets/boutique/vestido-gala-blanco-modelo.webp?v=20261215q",
+      "assets/boutique/vestido-gala-blanco-prenda.webp?v=20261215q"
+    ]
   }
 ];
 
@@ -341,8 +353,11 @@ const state = {
   gallery: JSON.parse(localStorage.getItem("idoljose_gallery_v4")) || DEFAULT_GALLERY_ITEMS,
   events: JSON.parse(localStorage.getItem("idoljose_events")) || DEFAULT_EVENTS,
   products: DEFAULT_PRODUCTS,
-  cart: JSON.parse(localStorage.getItem("idoljose_cart")) || [],
+  cart: (JSON.parse(localStorage.getItem("idoljose_cart")) || []).filter((item) =>
+    DEFAULT_PRODUCTS.some((p) => p.id === item.productId)
+  ),
   selectedSizes: {},
+  activePhotoIndex: {},
   shipping: {
     country: "US",
     zipCode: "10001",
@@ -817,14 +832,24 @@ function renderCatalog() {
   grid.innerHTML = state.products
     .map((prod) => {
       const currentSize = state.selectedSizes[prod.id] || prod.defaultSize;
+      const activeIdx = state.activePhotoIndex[prod.id] ?? 0;
+      const activeImg = prod.images[activeIdx] || prod.images[0];
       return `
         <article class="product-luxury-card">
           <div class="product-media-wrap" onclick="openProductDetailModal('${prod.id}')">
-            <img src="${prod.images[0]}" alt="${prod.name}" loading="lazy" width="600" height="800" />
+            <img src="${activeImg}" alt="${prod.name}" loading="lazy" width="600" height="800" />
             <div class="product-pill-badges">
               <span class="badge-couture">${prod.universalSize ? "Talla Única / Universal" : "Sastrería de Autor"}</span>
-              <span class="badge-couture">${prod.motionVideoUrl ? "🎬 Micro-Video + Fotos" : "✨ Alta Costura"}</span>
+              <span class="badge-couture">${prod.images.length > 1 ? "✦ Modelo + Prenda" : "✨ Alta Costura"}</span>
             </div>
+            ${
+              prod.images.length > 1
+                ? `<div class="product-view-switcher" role="group" aria-label="Cambiar vista de ${prod.name}">
+                    <button type="button" class="view-switch-btn ${activeIdx === 0 ? "active" : ""}" onclick="toggleCardView(event, '${prod.id}', 0)">Modelo</button>
+                    <button type="button" class="view-switch-btn ${activeIdx === 1 ? "active" : ""}" onclick="toggleCardView(event, '${prod.id}', 1)">Prenda</button>
+                  </div>`
+                : ""
+            }
           </div>
           <div class="product-body">
             <span class="product-silhouette-type">${prod.silhouette}</span>
@@ -874,6 +899,12 @@ window.selectProductSize = function (productId, size) {
   renderCatalog();
 };
 
+window.toggleCardView = function (event, productId, idx) {
+  if (event) event.stopPropagation();
+  state.activePhotoIndex[productId] = idx;
+  renderCatalog();
+};
+
 window.openProductDetailModal = function (productId) {
   const prod = state.products.find((p) => p.id === productId);
   const dialog = document.getElementById("productDetailDialog");
@@ -881,21 +912,24 @@ window.openProductDetailModal = function (productId) {
   if (!prod || !dialog || !body) return;
 
   const selectedSize = state.selectedSizes[prod.id] || prod.defaultSize;
+  const activeIdx = state.activePhotoIndex[prod.id] ?? 0;
+  const viewLabels = ["Modelo", "Prenda Sola"];
 
   body.innerHTML = `
     <div class="modal-split-grid">
       <div>
         <div id="prodMainMediaStage" style="aspect-ratio:3/4; background:#f2f0ec; border:1px solid var(--border-subtle); overflow:hidden; margin-bottom:0.85rem;">
-          <img src="${prod.images[0]}" alt="${prod.name}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
+          <img src="${prod.images[activeIdx] || prod.images[0]}" alt="${prod.name}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
         </div>
-        <div style="display:flex; gap:0.65rem; overflow-x:auto;">
+        <div style="display:flex; gap:0.75rem; overflow-x:auto; align-items:stretch;">
           ${prod.images
             .map(
               (imgUrl, idx) => `
             <button type="button"
-                    style="width:76px; height:96px; border:1px solid var(--border-strong); overflow:hidden; flex-shrink:0;"
+                    class="modal-thumb-btn"
                     onclick="switchProductMediaStage('image', '${imgUrl}')">
-              <img src="${imgUrl}" alt="Vista ${idx + 1}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
+              <img src="${imgUrl}" alt="${viewLabels[idx] || "Vista " + (idx + 1)}" />
+              <span>${viewLabels[idx] || "Vista " + (idx + 1)}</span>
             </button>
           `
             )
