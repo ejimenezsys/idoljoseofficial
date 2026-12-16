@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261215c" />
+  <link rel="stylesheet" href="styles.css?v=20261215e" />
 
   <!-- Schema.org Structured Data for Luxury Brand -->
   <script type="application/ld+json">
@@ -45,14 +45,14 @@
         <span class="brand-logo-text">IDOL JOSE</span>
       </a>
 
-      <nav aria-label="Navegación Principal">
+      <nav id="primaryNav" aria-label="Navegación Principal">
         <ul class="nav-links">
           <li><a href="#trayectoria">La Maison</a></li>
           <li><a href="#cronologia">Trayectoria</a></li>
           <li><a href="#galeria">Galería</a></li>
           <li><a href="#eventos">Runway</a></li>
-          <li><a href="#boutique">Boutique</a></li>
           <li><a href="#ecosistema">Corporativo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
 
@@ -60,9 +60,8 @@
         <button type="button" class="icon-pill-btn" onclick="toggleAtelierTheme()" title="Cambiar atmósfera Noir / Marfil Editorial">
           ◐ Modo Atelier
         </button>
-        <button type="button" class="cart-trigger-btn" onclick="openCartDialog()">
-          <span>Bolsa</span>
-          <span id="cartCountBadge" class="cart-count-badge">0</span>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav" onclick="toggleMobileMenu()">
+          ☰ Menú
         </button>
       </div>
     </div>
@@ -86,8 +85,8 @@
         </p>
 
         <div class="hero-cta-group">
-          <a href="#boutique" class="btn-luxury-primary">
-            Explorar Colección & Tienda →
+          <a href="#contacto" class="btn-luxury-primary">
+            Agendar Cita Privada Atelier →
           </a>
           <a href="#cronologia" class="btn-luxury-outline">
             Trayectoria 2017 – Presente
@@ -267,25 +266,6 @@
     </section>
 
     <!-- ====================================================================
-         MÓDULO 4: E-COMMERCE DE ALTA GAMA + LOGÍSTICA USPS/UPS/FEDEX
-         ==================================================================== -->
-    <section id="boutique" class="section-block">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">Módulo 04 · Boutique Digital de Autor</span>
-            <h2 class="section-title">Colección Disponible — Siluetas Draping & Sastrería</h2>
-          </div>
-          <p class="section-subtitle">
-            Prendas configuradas en <strong>Talla Única / Universal</strong> mediante patronaje envolvente de alta costura. Cotización de flete automática en tiempo real (<strong>USPS · UPS · FedEx</strong>) según el peso de cada creación y tu código postal.
-          </p>
-        </div>
-
-        <div id="coutureCatalogGrid" class="catalog-grid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
          ECOSISTEMA CORPORATIVO IDOL JOSE GROUP & HOJA DE REGISTRO COMERCIAL
          ==================================================================== -->
     <section id="ecosistema" class="section-block" style="padding: 4.5rem 0;">
@@ -404,12 +384,12 @@
         </div>
 
         <div class="footer-col">
-          <h4>Logística & Pagos</h4>
+          <h4>Atelier &amp; Servicios</h4>
           <ul>
-            <li><a href="#boutique" onclick="openCartDialog()">Cotizador en Vivo USPS / UPS / FedEx</a></li>
-            <li><a href="#boutique" onclick="openCartDialog()">Checkout Stripe · Apple Pay · Tarjetas</a></li>
-            <li><a href="#boutique">Guía de Ajuste Talla Universal Draping</a></li>
-            <li><a href="#eventos">Acreditaciones de Prensa & Buyers</a></li>
+            <li><a href="#contacto">Citas Privadas en el Atelier</a></li>
+            <li><a href="#trayectoria">Alta Costura &amp; Sastrería a Medida</a></li>
+            <li><a href="#eventos">Acreditaciones de Prensa &amp; Buyers</a></li>
+            <li><a href="#contacto">Patrocinios &amp; Alianzas Comerciales</a></li>
           </ul>
         </div>
 
@@ -444,32 +424,6 @@
       </button>
     </div>
     <div id="lightboxDialogContent" class="dialog-body"></div>
-  </dialog>
-
-  <!-- ======================================================================
-       MODAL 2: FICHA MULTIMEDIA DE PRODUCTO (FOTOS + MICRO-VIDEO CAÍDA TELA)
-       ====================================================================== -->
-  <dialog id="productDetailDialog" class="luxury-dialog" closedby="any" aria-labelledby="productDetailDialogTitle">
-    <div class="dialog-header">
-      <h2 id="productDetailDialogTitle">Ficha Técnica de Alta Costura & Movimiento del Textil</h2>
-      <button type="button" class="dialog-close-btn" onclick="document.getElementById('productDetailDialog').close()">
-        ✕ Cerrar
-      </button>
-    </div>
-    <div id="productDetailDialogBody" class="dialog-body"></div>
-  </dialog>
-
-  <!-- ======================================================================
-       MODAL 3: BOLSA DE COMPRA + COTIZADOR EN TIEMPO REAL USPS / UPS / FEDEX
-       ====================================================================== -->
-  <dialog id="cartCheckoutDialog" class="luxury-dialog" closedby="any" aria-labelledby="cartCheckoutDialogTitle">
-    <div class="dialog-header">
-      <h2 id="cartCheckoutDialogTitle">Bolsa de Alta Costura & Logística en Tiempo Real</h2>
-      <button type="button" class="dialog-close-btn" onclick="document.getElementById('cartCheckoutDialog').close()">
-        ✕ Cerrar
-      </button>
-    </div>
-    <div id="cartDialogBody" class="dialog-body"></div>
   </dialog>
 
   <!-- ======================================================================
@@ -577,12 +531,12 @@
      class="whatsapp-concierge-float"
      aria-label="Contacto directo por WhatsApp con IDOL JOSE">
     <span class="wa-pulse"></span>
-    <span>Atelier Concierge · WhatsApp</span>
+    <span>WhatsApp Atelier</span>
   </a>
 
   <!-- Notificación Toast Flotante -->
   <div id="luxuryToast" class="luxury-toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261215d"></script>
+  <script src="app.js?v=20261215e"></script>
 </body>
 </html>

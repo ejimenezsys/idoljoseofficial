@@ -229,16 +229,6 @@ const DEFAULT_GALLERY_ITEMS = [
     photographer: "International Press",
     image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
     description: "Presencia escénica y cobertura mediática internacional de las piezas insignia de la firma."
-  },
-  {
-    id: "ed-6",
-    title: "Monolito en Marfil & Plisado Artesanal",
-    category: "editorial",
-    categoryLabel: "Campaña Editorial",
-    season: "Atelier Privado · Colección 2026",
-    photographer: "Dirección Creativa IDOL JOSE",
-    image: "https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1200&q=85",
-    description: "Estudio de luz y volumen sobre tejidos nobles con caída arquitectónica de talla universal."
   }
 ];
 
@@ -285,79 +275,9 @@ const DEFAULT_EVENTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 4)
+   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 4 — DESACTIVADO HASTA FOTOS REALES)
    -------------------------------------------------------------------------- */
-const DEFAULT_PRODUCTS = [
-  {
-    id: "prod-1",
-    name: "Capa Escultórica 'L'Obsidienne' Draping",
-    silhouette: "Architectural Draping · Pieza de Autor",
-    price: 1280,
-    weightLb: 2.4, // Peso asignado para cotización USPS/UPS/FedEx en tiempo real
-    universalSize: true,
-    sizes: ["Talla Única / Universal (Draping Fit)", "Bespoke / A Medida"],
-    defaultSize: "Talla Única / Universal (Draping Fit)",
-    fabric: "Crepé pesado de seda italiana y forro de satén fluido.",
-    description: "Diseñada bajo principios de proporción anatómica, esta capa envolvente prescinde de tallajes rígidos para adaptarse con caída majestuosa a cualquier silueta.",
-    images: [
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&q=85"
-    ],
-    motionVideoUrl: "https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-neon-light-39877-large.mp4"
-  },
-  {
-    id: "prod-2",
-    name: "Túnica Asimétrica 'Attraction' en Seda Champagne",
-    silhouette: "Fluid Haute Draping · Talla Universal",
-    price: 960,
-    weightLb: 1.5,
-    universalSize: true,
-    sizes: ["Talla Única / Universal (Draping Fit)"],
-    defaultSize: "Talla Única / Universal (Draping Fit)",
-    fabric: "Charmeuse de seda natural con plisado diagonal hecho a mano.",
-    description: "Pieza icónica de movimiento hipnótico. Su sistema de lazos internos invisibles permite modular el escote y el ajuste en cintura sin restricciones de talla.",
-    images: [
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1000&q=85"
-    ],
-    motionVideoUrl: "https://assets.mixkit.co/videos/preview/mixkit-woman-modeling-a-long-black-dress-41731-large.mp4"
-  },
-  {
-    id: "prod-3",
-    name: "Kaftán Estructural 'Sovereign' Negro & Oro",
-    silhouette: "Statement Silhouette · Talla Universal",
-    price: 1450,
-    weightLb: 2.8,
-    universalSize: true,
-    sizes: ["Talla Única / Universal (Draping Fit)", "Bespoke / A Medida"],
-    defaultSize: "Talla Única / Universal (Draping Fit)",
-    fabric: "Brocado metálico tejido en telar y organza de seda.",
-    description: "Volumen monumental y ligereza extrema. Una creación concebida para galas, alfombras rojas y coleccionistas de indumentaria de autor.",
-    images: [
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85"
-    ],
-    motionVideoUrl: "https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-neon-light-39877-large.mp4"
-  },
-  {
-    id: "prod-4",
-    name: "Blazer Arquitectónico 'Bisturí' de Hombro Extendido",
-    silhouette: "Sastrería Estructurada · Edición Limitada",
-    price: 1620,
-    weightLb: 3.1,
-    universalSize: false,
-    sizes: ["Talla Única / Universal (Oversized Couture)", "S / M (Tailored)", "L / XL (Tailored)", "Bespoke / A Medida"],
-    defaultSize: "Talla Única / Universal (Oversized Couture)",
-    fabric: "Lana virgen fría 120s con entretela de sastrería artesanal y solapa en raso.",
-    description: "El sello de 'The Fashion Doctors': precisión quirúrgica en cada costura, hombreras esculturales y caída impecable.",
-    images: [
-      "https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=1000&q=85",
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85"
-    ],
-    motionVideoUrl: "https://assets.mixkit.co/videos/preview/mixkit-woman-modeling-a-long-black-dress-41731-large.mp4"
-  }
-];
+const DEFAULT_PRODUCTS = [];
 
 /* --------------------------------------------------------------------------
    STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
@@ -365,9 +285,9 @@ const DEFAULT_PRODUCTS = [
 const state = {
   selectedYear: "2026",
   galleryFilter: "all",
-  gallery: JSON.parse(localStorage.getItem("idoljose_gallery_v3")) || DEFAULT_GALLERY_ITEMS,
+  gallery: JSON.parse(localStorage.getItem("idoljose_gallery_v4")) || DEFAULT_GALLERY_ITEMS,
   events: JSON.parse(localStorage.getItem("idoljose_events")) || DEFAULT_EVENTS,
-  products: JSON.parse(localStorage.getItem("idoljose_products")) || DEFAULT_PRODUCTS,
+  products: [],
   cart: JSON.parse(localStorage.getItem("idoljose_cart")) || [],
   selectedSizes: {},
   shipping: {
@@ -379,9 +299,8 @@ const state = {
 };
 
 function saveState() {
-  localStorage.setItem("idoljose_gallery_v3", JSON.stringify(state.gallery));
+  localStorage.setItem("idoljose_gallery_v4", JSON.stringify(state.gallery));
   localStorage.setItem("idoljose_events", JSON.stringify(state.events));
-  localStorage.setItem("idoljose_products", JSON.stringify(state.products));
   localStorage.setItem("idoljose_cart", JSON.stringify(state.cart));
 }
 
@@ -1348,6 +1267,16 @@ window.toggleAtelierTheme = function () {
   }
 };
 
+window.toggleMobileMenu = function (forceClose) {
+  const nav = document.getElementById("primaryNav");
+  const btn = document.getElementById("mobileMenuBtn");
+  if (!nav || !btn) return;
+  const shouldOpen = forceClose === true ? false : !nav.classList.contains("open");
+  nav.classList.toggle("open", shouldOpen);
+  btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+  btn.textContent = shouldOpen ? "✕ Cerrar" : "☰ Menú";
+};
+
 /* --------------------------------------------------------------------------
    INITIALIZATION
    -------------------------------------------------------------------------- */
@@ -1358,6 +1287,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCatalog();
   updateCartBadge();
   setupDialogLightDismissFallbacks();
+
+  document.querySelectorAll("#primaryNav a").forEach((link) => {
+    link.addEventListener("click", () => window.toggleMobileMenu(true));
+  });
 
   // Atajo privado exclusivo para Edward (Shift + Alt + A) para abrir el CMS Studio oculto
   document.addEventListener("keydown", (e) => {
