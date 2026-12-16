@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261215e" />
+  <link rel="stylesheet" href="styles.css?v=20261215g" />
 
   <!-- Schema.org Structured Data for Luxury Brand -->
   <script type="application/ld+json">
@@ -50,15 +50,19 @@
           <li><a href="#trayectoria">La Maison</a></li>
           <li><a href="#cronologia">Trayectoria</a></li>
           <li><a href="#galeria">Galería</a></li>
-          <li><a href="#eventos">Runway</a></li>
+          <li><a href="#boutique">Boutique</a></li>
           <li><a href="#ecosistema">Corporativo</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-pill-btn" onclick="toggleAtelierTheme()" title="Cambiar atmósfera Noir / Marfil Editorial">
-          ◐ Modo Atelier
+        <button type="button" class="icon-pill-btn" onclick="toggleAtelierTheme()" title="Cambiar atmósfera Noir / Marfil Editorial" aria-label="Cambiar atmósfera Noir o Marfil Editorial">
+          ◐ <span class="theme-label">Modo Atelier</span>
+        </button>
+        <button type="button" class="cart-trigger-btn" onclick="openCartDialog()">
+          <span>Bolsa</span>
+          <span id="cartCountBadge" class="cart-count-badge">0</span>
         </button>
         <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav" onclick="toggleMobileMenu()">
           ☰ Menú
@@ -85,8 +89,8 @@
         </p>
 
         <div class="hero-cta-group">
-          <a href="#contacto" class="btn-luxury-primary">
-            Agendar Cita Privada Atelier →
+          <a href="#boutique" class="btn-luxury-primary">
+            Explorar Tienda Virtual →
           </a>
           <a href="#cronologia" class="btn-luxury-outline">
             Trayectoria 2017 – Presente
@@ -245,23 +249,21 @@
     </section>
 
     <!-- ====================================================================
-         MÓDULO 3: PRÓXIMOS EVENTOS & CALENDARIO RUNWAY
+         MÓDULO 3: TIENDA VIRTUAL & BOUTIQUE DE AUTOR (FLUJO E-COMMERCE)
          ==================================================================== -->
-    <section id="eventos" class="section-block">
+    <section id="boutique" class="section-block">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-eyebrow">Módulo 03 · Agenda Oficial de Pasarelas & Galas</span>
-            <h2 class="section-title">Próximos Eventos, Galas & Calendario Runway</h2>
+            <span class="section-eyebrow">Módulo 03 · Tienda Virtual &amp; Boutique de Autor</span>
+            <h2 class="section-title">Tienda Virtual — Siluetas Draping &amp; Sastrería</h2>
           </div>
-          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
-            <a href="https://www.instagram.com/doralfashionweekoficial/" target="_blank" rel="noopener" class="btn-luxury-outline">
-              Ver Avisos Oficiales en Instagram ↗
-            </a>
-          </div>
+          <p class="section-subtitle">
+            Prendas configuradas en <strong>Talla Única / Universal</strong> y sastrería a medida de alta costura. Cotización de flete automática en tiempo real (<strong>USPS · UPS · FedEx</strong>) según el peso de cada pieza y tu código postal.
+          </p>
         </div>
 
-        <div id="runwayEventsList" class="events-list-grid"></div>
+        <div id="coutureCatalogGrid" class="catalog-grid"></div>
       </div>
     </section>
 
@@ -388,7 +390,7 @@
           <ul>
             <li><a href="#contacto">Citas Privadas en el Atelier</a></li>
             <li><a href="#trayectoria">Alta Costura &amp; Sastrería a Medida</a></li>
-            <li><a href="#eventos">Acreditaciones de Prensa &amp; Buyers</a></li>
+            <li><a href="#boutique">Tienda Virtual &amp; Cotizador USPS / UPS / FedEx</a></li>
             <li><a href="#contacto">Patrocinios &amp; Alianzas Comerciales</a></li>
           </ul>
         </div>
@@ -424,6 +426,32 @@
       </button>
     </div>
     <div id="lightboxDialogContent" class="dialog-body"></div>
+  </dialog>
+
+  <!-- ======================================================================
+       MODAL 2: FICHA TÉCNICA DE PRENDA (MÓDULO 3)
+       ====================================================================== -->
+  <dialog id="productDetailDialog" class="luxury-dialog" closedby="any" aria-labelledby="productDetailDialogTitle">
+    <div class="dialog-header">
+      <h2 id="productDetailDialogTitle">Ficha Técnica de Alta Costura &amp; Detalle del Textil</h2>
+      <button type="button" class="dialog-close-btn" onclick="document.getElementById('productDetailDialog').close()">
+        ✕ Cerrar
+      </button>
+    </div>
+    <div id="productDetailDialogBody" class="dialog-body"></div>
+  </dialog>
+
+  <!-- ======================================================================
+       MODAL 3: BOLSA DE COMPRAS + COTIZADOR LOGÍSTICO (USPS / UPS / FEDEX)
+       ====================================================================== -->
+  <dialog id="cartCheckoutDialog" class="luxury-dialog" closedby="any" aria-labelledby="cartCheckoutDialogTitle">
+    <div class="dialog-header">
+      <h2 id="cartCheckoutDialogTitle">Bolsa de Alta Costura &amp; Logística en Tiempo Real</h2>
+      <button type="button" class="dialog-close-btn" onclick="document.getElementById('cartCheckoutDialog').close()">
+        ✕ Cerrar
+      </button>
+    </div>
+    <div id="cartDialogBody" class="dialog-body"></div>
   </dialog>
 
   <!-- ======================================================================
@@ -537,6 +565,6 @@
   <!-- Notificación Toast Flotante -->
   <div id="luxuryToast" class="luxury-toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261215e"></script>
+  <script src="app.js?v=20261215g"></script>
 </body>
 </html>

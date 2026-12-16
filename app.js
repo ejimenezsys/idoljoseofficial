@@ -275,9 +275,62 @@ const DEFAULT_EVENTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 4 — DESACTIVADO HASTA FOTOS REALES)
+   4. HAUTE COUTURE E-COMMERCE CATALOG (MODULE 3 — TIENDA VIRTUAL DE AUTOR)
    -------------------------------------------------------------------------- */
-const DEFAULT_PRODUCTS = [];
+const DEFAULT_PRODUCTS = [
+  {
+    id: "prod-champagne",
+    silhouette: "Draping Haute Couture",
+    name: "Vestido Escultural Champagne Gala",
+    price: 1480,
+    weightLb: 2.2,
+    universalSize: true,
+    defaultSize: "Talla Única (XS–XL)",
+    sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
+    fabric: "Seda líquida champán con drapeado anatómico hecho a mano",
+    description: "Silueta de noche esculpida en seda champán con caída fluida y pliegues asimétricos concebidos para estilizar múltiples anatomías.",
+    images: ["assets/boutique/couture-champagne-gown.webp?v=20261215g"]
+  },
+  {
+    id: "prod-velvet",
+    silhouette: "Sastrería de Autor",
+    name: "Blazer Arquitectónico NYFW Terciopelo",
+    price: 1250,
+    weightLb: 2.6,
+    universalSize: false,
+    defaultSize: "S / M",
+    sizes: ["XS", "S / M", "L / XL", "A Medida Atelier"],
+    fabric: "Terciopelo negro de alto gramaje con solapa escultural y hombrera anatómica",
+    description: "Pieza insignia de pasarela neoyorquina con corte quirúrgico en hombros, entalle limpio y forro artesanal en satén de seda.",
+    images: ["assets/boutique/couture-velvet-blazer.webp?v=20261215g"]
+  },
+  {
+    id: "prod-resort",
+    silhouette: "Resort Couture · Miami",
+    name: "Conjunto Resort Marfil Arquitectónico",
+    price: 940,
+    weightLb: 1.8,
+    universalSize: true,
+    defaultSize: "Talla Única (XS–XL)",
+    sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
+    fabric: "Lino italiano estructurado en tono marfil con caída fluida",
+    description: "Conjunto contemporáneo de líneas limpias creado para galas diurnas, cócteles en Miami Design District y destinos resort de lujo.",
+    images: ["assets/boutique/couture-ivory-resort.webp?v=20261215g"]
+  },
+  {
+    id: "prod-emerald",
+    silhouette: "Evening & Red Carpet",
+    name: "Vestido Cóctel Esmeralda Imperial",
+    price: 1390,
+    weightLb: 2.1,
+    universalSize: true,
+    defaultSize: "Talla Única (XS–XL)",
+    sizes: ["Talla Única (XS–XL)", "A Medida Atelier"],
+    fabric: "Satén duquesa esmeralda con volumen drapeado de alto impacto",
+    description: "Creación de alfombra roja en verde esmeralda profundo con tensión arquitectónica y movimiento envolvente.",
+    images: ["assets/boutique/couture-emerald-cocktail.webp?v=20261215g"]
+  }
+];
 
 /* --------------------------------------------------------------------------
    STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
@@ -287,7 +340,7 @@ const state = {
   galleryFilter: "all",
   gallery: JSON.parse(localStorage.getItem("idoljose_gallery_v4")) || DEFAULT_GALLERY_ITEMS,
   events: JSON.parse(localStorage.getItem("idoljose_events")) || DEFAULT_EVENTS,
-  products: [],
+  products: DEFAULT_PRODUCTS,
   cart: JSON.parse(localStorage.getItem("idoljose_cart")) || [],
   selectedSizes: {},
   shipping: {
@@ -770,7 +823,7 @@ function renderCatalog() {
             <img src="${prod.images[0]}" alt="${prod.name}" loading="lazy" width="600" height="800" />
             <div class="product-pill-badges">
               <span class="badge-couture">${prod.universalSize ? "Talla Única / Universal" : "Sastrería de Autor"}</span>
-              <span class="badge-couture">🎬 Micro-Video + Fotos</span>
+              <span class="badge-couture">${prod.motionVideoUrl ? "🎬 Micro-Video + Fotos" : "✨ Alta Costura"}</span>
             </div>
           </div>
           <div class="product-body">
@@ -833,7 +886,7 @@ window.openProductDetailModal = function (productId) {
     <div class="modal-split-grid">
       <div>
         <div id="prodMainMediaStage" style="aspect-ratio:3/4; background:#000; border:1px solid var(--border-subtle); overflow:hidden; margin-bottom:0.85rem;">
-          <img src="${prod.images[0]}" alt="${prod.name}" style="width:100%; height:100%; object-fit:cover;" />
+          <img src="${prod.images[0]}" alt="${prod.name}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
         </div>
         <div style="display:flex; gap:0.65rem; overflow-x:auto;">
           ${prod.images
@@ -842,16 +895,20 @@ window.openProductDetailModal = function (productId) {
             <button type="button"
                     style="width:76px; height:96px; border:1px solid var(--border-strong); overflow:hidden; flex-shrink:0;"
                     onclick="switchProductMediaStage('image', '${imgUrl}')">
-              <img src="${imgUrl}" alt="Vista ${idx + 1}" style="width:100%; height:100%; object-fit:cover;" />
+              <img src="${imgUrl}" alt="Vista ${idx + 1}" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
             </button>
           `
             )
             .join("")}
-          <button type="button"
-                  style="padding:0.75rem 1rem; border:1px solid var(--accent-gold); background:rgba(201,179,140,0.12); color:var(--accent-gold); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;"
-                  onclick="switchProductMediaStage('video', '${prod.motionVideoUrl}')">
-            ▶ Micro-Video Caída de Tela
-          </button>
+          ${
+            prod.motionVideoUrl
+              ? `<button type="button"
+                         style="padding:0.75rem 1rem; border:1px solid var(--accent-gold); background:rgba(201,179,140,0.12); color:var(--accent-gold); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;"
+                         onclick="switchProductMediaStage('video', '${prod.motionVideoUrl}')">
+                   ▶ Micro-Video Caída de Tela
+                 </button>`
+              : ""
+          }
         </div>
       </div>
       <div>
@@ -884,7 +941,7 @@ window.switchProductMediaStage = function (type, url) {
     `;
   } else {
     stage.innerHTML = `
-      <img src="${url}" alt="Detalle de prenda" style="width:100%; height:100%; object-fit:cover;" />
+      <img src="${url}" alt="Detalle de prenda" style="width:100%; height:100%; object-fit:cover; object-position:center 12%;" />
     `;
   }
 };
