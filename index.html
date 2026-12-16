@@ -348,22 +348,23 @@
 
             <form onsubmit="submitOfficialLead(event)" style="background:var(--bg-primary); border:1px solid var(--border-strong); padding:2rem;">
               <div style="display:grid; gap:0.9rem;">
-                <input name="fullName" type="text" class="luxury-input" placeholder="Nombre Completo y Marca / Empresa *" required />
+                <input name="fullName" type="text" class="luxury-input" autocomplete="name" aria-label="Nombre completo y marca o empresa" placeholder="Nombre Completo y Marca / Empresa *" required />
                 <div class="form-grid-2" style="margin-bottom:0;">
-                  <input name="phone" type="tel" class="luxury-input" placeholder="Teléfono / WhatsApp *" required />
-                  <input name="email" type="email" class="luxury-input" placeholder="Correo Electrónico *" required />
+                  <input name="phone" type="tel" class="luxury-input" autocomplete="tel" aria-label="Teléfono o WhatsApp" placeholder="Teléfono / WhatsApp *" required />
+                  <input name="email" type="email" class="luxury-input" autocomplete="email" aria-label="Correo electrónico" placeholder="Correo Electrónico *" required />
                 </div>
-                <select name="reason" class="luxury-select" required>
+                <select name="reason" class="luxury-select" aria-label="Motivo de contacto" required>
                   <option value="Adquisición de Alta Costura / Cita Privada Atelier IDOL JOSE">Adquisición de Alta Costura / Cita Privada Atelier IDOL JOSE</option>
                   <option value="Patrocinador (Sponsor) en Pasarela Mensual / Doral Fashion Week">Patrocinador (Sponsor) en Pasarela Mensual / Doral Fashion Week</option>
                   <option value="Anunciarse / Comprar Espacio en Revista (DFWM o Doral Business City)">Anunciarse / Comprar Espacio en Revista (DFWM o Doral Business City)</option>
                   <option value="Participar como Diseñador / Modelo / Talento (The Elite Lab)">Participar como Diseñador / Modelo / Talento (The Elite Lab)</option>
                   <option value="Consultoría de Inteligencia Artificial & Automatización (Agencia Prosper IA)">Consultoría de Inteligencia Artificial & Automatización (Agencia Prosper IA)</option>
                 </select>
-                <textarea name="notes" class="luxury-textarea" rows="2" placeholder="Detalles adicionales de tu solicitud..."></textarea>
+                <textarea name="notes" class="luxury-textarea" rows="2" aria-label="Detalles adicionales" placeholder="Detalles adicionales de tu solicitud..."></textarea>
                 <button type="submit" class="btn-luxury-primary" style="width:100%; justify-content:center;">
                   Enviar Registro →
                 </button>
+                <div id="officialLeadStatus" role="status" aria-live="polite" hidden style="margin-top:0.25rem; padding:1rem 1.15rem; border:1px solid var(--border-strong); background:var(--bg-secondary); font-size:0.86rem;"></div>
               </div>
             </form>
           </div>
@@ -582,6 +583,6 @@
   <!-- Notificación Toast Flotante -->
   <div id="luxuryToast" class="luxury-toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261215b"></script>
+  <script src="app.js?v=20261215d"></script>
 </body>
 </html>

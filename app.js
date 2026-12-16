@@ -385,9 +385,54 @@ function saveState() {
   localStorage.setItem("idoljose_cart", JSON.stringify(state.cart));
 }
 
-window.submitOfficialLead = function (event) {
+function _mapOfficialReasonSlug(reason) {
+  const txt = String(reason || "");
+  if (txt.includes("Alta Costura")) return "alta-costura";
+  if (txt.includes("Patrocinador")) return "patrocinador";
+  if (txt.includes("Revista")) return "revista-anunciante";
+  if (txt.includes("Diseñador") || txt.includes("Modelo")) return "talento-elite-lab";
+  if (txt.includes("Inteligencia Artificial")) return "consultoria-ia";
+  return "contacto-general";
+}
+
+function _renderOfficialLeadStatus(box, isError, titleText, bodyText, waHref, refCode) {
+  if (!box) return;
+  box.textContent = "";
+  box.hidden = false;
+  box.style.borderColor = isError ? "var(--danger)" : "var(--accent-gold)";
+
+  const strong = document.createElement("strong");
+  strong.style.display = "block";
+  strong.style.marginBottom = "0.35rem";
+  strong.style.color = isError ? "var(--danger)" : "var(--accent-gold-bright)";
+  strong.textContent = titleText;
+  box.appendChild(strong);
+
+  const p = document.createElement("p");
+  p.style.margin = "0 0 0.75rem";
+  p.style.color = "var(--text-secondary)";
+  p.textContent = refCode ? `${bodyText} (Ref: ${refCode})` : bodyText;
+  box.appendChild(p);
+
+  if (waHref) {
+    const a = document.createElement("a");
+    a.href = waHref;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "btn-luxury-outline";
+    a.style.padding = "0.6rem 1rem";
+    a.style.fontSize = "0.72rem";
+    a.textContent = "Continuar por WhatsApp Concierge →";
+    box.appendChild(a);
+  }
+}
+
+window.submitOfficialLead = async function (event) {
   event.preventDefault();
   const form = event.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const statusBox = document.getElementById("officialLeadStatus");
+
   const lead = {
     source: "idoljoseofficial.com",
     fullName: form.fullName.value.trim(),
@@ -397,15 +442,84 @@ window.submitOfficialLead = function (event) {
     notes: form.notes.value.trim(),
     createdAt: new Date().toISOString()
   };
-  const leads = JSON.parse(localStorage.getItem("idoljose_crm_leads") || "[]");
-  leads.unshift(lead);
-  localStorage.setItem("idoljose_crm_leads", JSON.stringify(leads));
-  form.reset();
-  showToast("✓ Registro guardado. Conectando con el Atelier por WhatsApp...");
+
+  if (!lead.fullName || !lead.phone || !lead.email) {
+    _renderOfficialLeadStatus(
+      statusBox,
+      true,
+      "Completa los campos requeridos",
+      "Ingresa tu nombre, teléfono/WhatsApp y correo electrónico para continuar.",
+      "",
+      ""
+    );
+    return;
+  }
+
+  const roleSlug = _mapOfficialReasonSlug(lead.reason);
   const waText = encodeURIComponent(
     `Hola IDOL JOSE, acabo de registrarme en idoljoseofficial.com:\n\n• Nombre/Marca: ${lead.fullName}\n• Teléfono: ${lead.phone}\n• Email: ${lead.email}\n• Motivo: ${lead.reason}\n• Detalles: ${lead.notes || "Solicitud de información"}`
   );
-  window.open(`https://wa.me/${IDOL_JOSE_CONFIG.whatsappConcierge}?text=${waText}`, "_blank");
+  const waHref = `https://wa.me/${IDOL_JOSE_CONFIG.whatsappConcierge}?text=${waText}`;
+
+  const prevLabel = submitBtn ? submitBtn.textContent : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando registro...";
+  }
+
+  try {
+    const res = await fetch("https://agenciaprosperia.com/api/idoljose/forms/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sourceSite: "idoljoseofficial.com",
+        sourceHost: "idoljoseofficial.com",
+        siteLabel: "IDOL JOSE Official",
+        formName: "hoja-de-registro-oficial",
+        role: roleSlug,
+        fullName: lead.fullName,
+        email: lead.email,
+        phone: lead.phone,
+        experience: lead.reason,
+        experienceDetails: lead.notes || lead.reason,
+        extraTags: ["idoljoseofficial-web", "hoja-registro-atelier", `motivo-${roleSlug}`]
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+
+    const leads = JSON.parse(localStorage.getItem("idoljose_crm_leads") || "[]");
+    leads.unshift({ ...lead, contractId: data.contractId || "", tags: data.tags || [] });
+    localStorage.setItem("idoljose_crm_leads", JSON.stringify(leads));
+
+    form.reset();
+    showToast("✓ Registro enviado a IDOL JOSE CRM. También puedes escribirnos por WhatsApp.");
+    _renderOfficialLeadStatus(
+      statusBox,
+      false,
+      "✓ Registro confirmado en IDOL JOSE CRM",
+      "Nuestro equipo en Miami / New York recibió tu ficha correctamente.",
+      waHref,
+      data.contractId || ""
+    );
+  } catch (err) {
+    showToast("No se pudo enviar automáticamente. Usa WhatsApp directo o reintenta.");
+    _renderOfficialLeadStatus(
+      statusBox,
+      true,
+      "No pudimos confirmar el envío automático",
+      "Reintenta en unos segundos o escríbenos directo por WhatsApp con tu solicitud prellenada.",
+      waHref,
+      ""
+    );
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = prevLabel || "Enviar Registro →";
+    }
+  }
 };
 
 /* --------------------------------------------------------------------------
