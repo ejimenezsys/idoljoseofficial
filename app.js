@@ -1053,12 +1053,25 @@ window.openCartDialog = function () {
   dialog.showModal();
 };
 
-window.updateShippingInputs = function () {
+window.updateShippingInputs = function (preserveZipFocus) {
   const countryEl = document.getElementById("shipCountrySelect");
   const zipEl = document.getElementById("shipZipInput");
+  const selStart = zipEl && typeof zipEl.selectionStart === "number" ? zipEl.selectionStart : null;
+  const selEnd = zipEl && typeof zipEl.selectionEnd === "number" ? zipEl.selectionEnd : null;
   if (countryEl) state.shipping.country = countryEl.value;
   if (zipEl) state.shipping.zipCode = zipEl.value;
   renderCartDialog();
+  if (preserveZipFocus) {
+    const freshZip = document.getElementById("shipZipInput");
+    if (freshZip) {
+      freshZip.focus();
+      try {
+        if (selStart !== null && selEnd !== null) {
+          freshZip.setSelectionRange(selStart, selEnd);
+        }
+      } catch (e) {}
+    }
+  }
 };
 
 window.selectCarrierOption = function (carrierId) {
@@ -1151,7 +1164,7 @@ function renderCartDialog() {
             <label style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); display:block; margin-bottom:0.3rem;">
               ZIP / Código Postal
             </label>
-            <input id="shipZipInput" type="text" class="luxury-input" value="${state.shipping.zipCode}" placeholder="Ej. 10001 o 33137" oninput="updateShippingInputs()" />
+            <input id="shipZipInput" type="text" class="luxury-input" value="${state.shipping.zipCode}" placeholder="Ej. 10001 o 33137" oninput="updateShippingInputs(true)" />
           </div>
         </div>
 
